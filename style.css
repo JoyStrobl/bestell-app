@@ -172,16 +172,8 @@
     min-height: 60px;
     padding-left: 119px;
     background-color: var(--color-primary);
-}
-
-.category-heading::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 100%;
-    width: var(--basket-width);
-    height: 100%;
-    background-color: var(--color-primary);
+    box-shadow: 0 0 0 100vmax var(--color-primary);
+    clip-path: inset(0 -100vmax);
 }
 
 .category-heading img {
@@ -197,6 +189,10 @@
     font-size: 40px;
     font-weight: 700;
     line-height: 1.2;
+}
+
+.category-heading h2 span {
+    font-weight: 400;
 }
 
 .category-dishes {
@@ -330,10 +326,6 @@
         display: none;
     }
 
-    .category-heading::after {
-        display: none;
-    }
-
     .category-heading {
         justify-content: center;
         padding: 0 16px;
@@ -437,6 +429,8 @@
         height: 104px;
         padding: 0;
         background-color: transparent;
+        box-shadow: none;
+        clip-path: none;
     }
 
     .category-heading img {
