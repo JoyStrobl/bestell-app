@@ -1,3 +1,129 @@
+/* Dialog background */
+
+body:has(.mobile-basket[open]),
+body:has(.order-confirmation[open]) {
+    overflow: hidden;
+}
+
+
+/* Mobile basket */
+
+.mobile-basket {
+    position: fixed;
+    inset: 0;
+    width: 343px;
+    max-width: calc(100% - 32px);
+    height: 707px;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--color-dark);
+    color: var(--color-primary-light);
+}
+
+.mobile-basket::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.mobile-basket-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 48px 16px 24px;
+}
+
+.mobile-basket .close-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-primary-light);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mobile-basket .basket-title {
+    flex-shrink: 0;
+    font-size: 32px;
+    text-align: center;
+}
+
+.mobile-basket .basket-items {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding-right: 8px;
+}
+
+.mobile-basket .basket-item {
+    gap: 8px;
+    padding: 16px;
+    border-radius: 20px;
+}
+
+.mobile-basket .basket-item-heading h3 {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.mobile-basket .basket-item-bottom {
+    font-size: 20px;
+}
+
+.mobile-basket .basket-summary {
+    flex-shrink: 0;
+    gap: 8px;
+    width: 100%;
+    padding: 0 8px;
+}
+
+.mobile-basket .basket-summary-row {
+    font-size: 20px;
+}
+
+.mobile-basket .basket-total {
+    font-size: 22px;
+}
+
+.mobile-basket .order-button {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 16px;
+    font-size: 24px;
+}
+
+.mobile-basket .basket-empty {
+    flex: 1;
+    justify-content: center;
+    gap: 48px;
+    padding: 0 8px;
+}
+
+.mobile-basket .basket-empty p {
+    font-size: 24px;
+}
+
+.mobile-basket .basket-empty img {
+    width: 120px;
+    height: 120px;
+}
+
+
 /* Order confirmation */
 
 .order-confirmation {
@@ -48,9 +174,6 @@
     line-height: 1.2;
 }
 
-
-/* Close button */
-
 .order-confirmation .close-button {
     position: absolute;
     top: 0;
@@ -70,7 +193,7 @@
 }
 
 
-/* Opening animation */
+/* Order confirmation animation */
 
 .order-confirmation[open] {
     animation: confirmationSlideIn 300ms ease-out forwards;
@@ -78,6 +201,14 @@
 
 .order-confirmation[open]::backdrop {
     animation: backdropFadeIn 300ms ease-out forwards;
+}
+
+.order-confirmation[open].closing {
+    animation: confirmationFadeOut 150ms ease-in forwards;
+}
+
+.order-confirmation[open].closing::backdrop {
+    animation: backdropFadeOut 150ms ease-in forwards;
 }
 
 @keyframes confirmationSlideIn {
@@ -92,27 +223,6 @@
     }
 }
 
-@keyframes backdropFadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-
-/* Closing animation */
-
-.order-confirmation[open].closing {
-    animation: confirmationFadeOut 150ms ease-in forwards;
-}
-
-.order-confirmation[open].closing::backdrop {
-    animation: backdropFadeOut 150ms ease-in forwards;
-}
-
 @keyframes confirmationFadeOut {
     from {
         opacity: 1;
@@ -120,6 +230,16 @@
 
     to {
         opacity: 0;
+    }
+}
+
+@keyframes backdropFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }
 
@@ -163,6 +283,31 @@
 
 @media (max-width: 360px) {
 
+    .mobile-basket-content {
+        gap: 16px;
+        padding: 40px 12px 20px;
+    }
+
+    .mobile-basket .basket-title {
+        font-size: 28px;
+    }
+
+    .mobile-basket .basket-item {
+        padding: 12px;
+    }
+
+    .mobile-basket .basket-item-heading h3 {
+        font-size: 18px;
+    }
+
+    .mobile-basket .basket-summary-row {
+        font-size: 18px;
+    }
+
+    .mobile-basket .order-button {
+        font-size: 22px;
+    }
+
     .order-confirmation {
         padding: 16px;
     }
@@ -173,6 +318,37 @@
 
     .confirmation-content p {
         font-size: 18px;
+    }
+
+}
+
+
+/* Small viewport heights */
+
+@media (max-height: 650px) {
+
+    .mobile-basket-content {
+        gap: 12px;
+        padding-top: 40px;
+        padding-bottom: 16px;
+    }
+
+    .mobile-basket .basket-summary {
+        gap: 6px;
+    }
+
+    .mobile-basket .order-button {
+        min-height: 48px;
+        margin-top: 8px;
+    }
+
+    .mobile-basket .basket-empty {
+        gap: 24px;
+    }
+
+    .mobile-basket .basket-empty img {
+        width: 80px;
+        height: 80px;
     }
 
 }

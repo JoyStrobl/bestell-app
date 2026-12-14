@@ -1,4 +1,4 @@
-/* Basket */
+/* Desktop basket */
 
 .basket {
     display: flex;
@@ -14,9 +14,6 @@
     opacity: 1;
     transition: opacity 150ms ease;
 }
-
-
-/* Basket visibility */
 
 .basket.basket-hidden {
     opacity: 0;
@@ -71,8 +68,10 @@
     width: 100%;
     padding-right: 10px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-primary-soft) transparent;
+    scrollbar-gutter: stable;
 }
 
 .basket-items::-webkit-scrollbar {
@@ -99,10 +98,13 @@
     color: var(--color-dark);
 }
 
+
+/* Basket item heading */
+
 .basket-item-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    align-items: start;
     gap: 12px;
 }
 
@@ -114,6 +116,9 @@
     overflow-wrap: anywhere;
 }
 
+
+/* Basket item bottom */
+
 .basket-item-bottom {
     display: flex;
     align-items: center;
@@ -123,8 +128,12 @@
     font-weight: 700;
 }
 
+.basket-item-bottom > span {
+    white-space: nowrap;
+}
 
-/* Quantity */
+
+/* Quantity controls */
 
 .basket-quantity {
     display: flex;
@@ -134,11 +143,16 @@
     font-weight: 700;
 }
 
+.basket-quantity > span {
+    min-width: 24px;
+    text-align: center;
+}
+
 .basket-quantity button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
+    width: 24px;
     height: 24px;
     padding: 0;
     border: none;
@@ -148,8 +162,7 @@
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    transition: color 150ms ease,
-                background-color 150ms ease;
+    transition: color 150ms ease, background-color 150ms ease;
 }
 
 .quantity-button:hover {
@@ -228,9 +241,6 @@
     line-height: 1.2;
 }
 
-
-/* Total */
-
 .basket-total {
     display: flex;
     justify-content: space-between;
@@ -286,7 +296,7 @@
 }
 
 
-/* Smaller viewport heights */
+/* Small viewport heights */
 
 @media (max-height: 800px) {
 
@@ -301,7 +311,6 @@
     }
 
 }
-
 
 @media (max-height: 500px) {
 
