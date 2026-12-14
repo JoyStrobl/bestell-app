@@ -1,25 +1,16 @@
-/* Dialog background */
-
-body:has(.order-confirmation[open]) {
-    overflow: hidden;
-}
-
-
 /* Mobile basket */
 
 .mobile-basket {
-    --basket-bottom-offset: var(--mobile-navigation-height);
-
     position: fixed;
-    inset: auto;
-    bottom: calc(var(--basket-bottom-offset) + 16px);
+    top: auto;
+    bottom: calc(var(--basket-bottom-offset, 78px) + 16px);
     left: 0;
     right: 0;
     z-index: 9;
     width: 343px;
     max-width: calc(100% - 32px);
     height: 707px;
-    max-height: max(0px, calc(100dvh - var(--basket-bottom-offset) - 32px));
+    max-height: calc(100dvh - var(--basket-bottom-offset, 78px) - 32px);
     margin: 0 auto;
     padding: 0;
     border: none;
@@ -36,30 +27,10 @@ body:has(.order-confirmation[open]) {
     gap: 24px;
     width: 100%;
     height: 100%;
-    min-height: 0;
     padding: 48px 16px 24px;
 }
 
-.mobile-basket .close-button {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: none;
-    background-color: transparent;
-    color: var(--color-primary-light);
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-}
-
 .mobile-basket .basket-title {
-    flex-shrink: 0;
     font-size: 32px;
     text-align: center;
 }
@@ -69,6 +40,7 @@ body:has(.order-confirmation[open]) {
     min-height: 0;
     width: 100%;
     padding-right: 8px;
+    overflow-y: auto;
 }
 
 .mobile-basket .basket-item {
@@ -79,7 +51,6 @@ body:has(.order-confirmation[open]) {
 
 .mobile-basket .basket-item-heading h3 {
     font-size: 20px;
-    line-height: 1.2;
 }
 
 .mobile-basket .basket-item-bottom {
@@ -87,8 +58,6 @@ body:has(.order-confirmation[open]) {
 }
 
 .mobile-basket .basket-summary {
-    flex-shrink: 0;
-    gap: 8px;
     width: 100%;
     padding: 0 8px;
 }
@@ -125,15 +94,40 @@ body:has(.order-confirmation[open]) {
 }
 
 
+/* Close button */
+
+.close-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-primary-light);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: var(--color-primary);
+}
+
+
 /* Order confirmation */
 
 .order-confirmation {
     position: fixed;
     inset: 0;
-    margin: auto;
     width: 415px;
     max-width: calc(100% - 32px);
     min-height: 269px;
+    margin: auto;
     padding: 32px 40px;
     border: none;
     border-radius: 30px;
@@ -165,110 +159,34 @@ body:has(.order-confirmation[open]) {
 .confirmation-content h2 {
     font-size: 32px;
     font-weight: 700;
-    line-height: 1.2;
 }
 
 .confirmation-content p {
     margin-top: -26px;
     font-size: 24px;
     font-weight: 500;
-    line-height: 1.2;
 }
 
 .order-confirmation .close-button {
-    position: absolute;
     top: 0;
     right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: none;
-    background-color: transparent;
-    color: var(--color-primary-light);
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
 }
 
 
-/* Dialog animations */
+/* Animation */
 
-.mobile-basket[open] {
-    animation: mobileBasketSlideIn 300ms ease-out forwards;
-}
-
+.mobile-basket[open],
 .order-confirmation[open] {
-    animation: dialogSlideIn 300ms ease-out forwards;
+    animation: fadeIn 300ms ease;
 }
 
-.order-confirmation[open]::backdrop {
-    animation: backdropFadeIn 300ms ease-out forwards;
-}
-
-.mobile-basket[open].closing,
-.order-confirmation[open].closing {
-    animation: dialogFadeOut 150ms ease-in forwards;
-    pointer-events: none;
-}
-
-.order-confirmation[open].closing::backdrop {
-    animation: backdropFadeOut 150ms ease-in forwards;
-}
-
-@keyframes mobileBasketSlideIn {
-    from {
-        clip-path: inset(100% 0 0 0);
-        opacity: 0;
-    }
-
-    to {
-        clip-path: inset(0);
-        opacity: 1;
-    }
-}
-
-@keyframes dialogSlideIn {
-    from {
-        transform: translateY(100vh);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-@keyframes dialogFadeOut {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
-@keyframes backdropFadeIn {
+@keyframes fadeIn {
     from {
         opacity: 0;
     }
 
     to {
         opacity: 1;
-    }
-}
-
-@keyframes backdropFadeOut {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
     }
 }
 
@@ -294,7 +212,6 @@ body:has(.order-confirmation[open]) {
     .confirmation-content p {
         font-size: 20px;
     }
-
 }
 
 
@@ -338,11 +255,10 @@ body:has(.order-confirmation[open]) {
     .confirmation-content p {
         font-size: 18px;
     }
-
 }
 
 
-/* Small viewport heights */
+/* Small screen heights */
 
 @media (max-height: 800px) {
 
@@ -350,10 +266,6 @@ body:has(.order-confirmation[open]) {
         gap: 12px;
         padding-top: 40px;
         padding-bottom: 16px;
-    }
-
-    .mobile-basket .basket-summary {
-        gap: 6px;
     }
 
     .mobile-basket .order-button {
@@ -369,25 +281,4 @@ body:has(.order-confirmation[open]) {
         width: 80px;
         height: 80px;
     }
-
-}
-
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .mobile-basket[open],
-    .order-confirmation[open],
-    .order-confirmation[open]::backdrop {
-        animation: none;
-    }
-
-    .mobile-basket[open].closing,
-    .order-confirmation[open].closing,
-    .order-confirmation[open].closing::backdrop {
-        animation: none;
-        opacity: 0;
-    }
-
 }
