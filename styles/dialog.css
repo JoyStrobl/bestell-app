@@ -1,6 +1,5 @@
 /* Dialog background */
 
-body:has(.mobile-basket[open]),
 body:has(.order-confirmation[open]) {
     overflow: hidden;
 }
@@ -9,22 +8,24 @@ body:has(.order-confirmation[open]) {
 /* Mobile basket */
 
 .mobile-basket {
+    --basket-bottom-offset: var(--mobile-navigation-height);
+
     position: fixed;
-    inset: 0;
+    inset: auto;
+    bottom: calc(var(--basket-bottom-offset) + 16px);
+    left: 0;
+    right: 0;
+    z-index: 9;
     width: 343px;
     max-width: calc(100% - 32px);
     height: 707px;
-    max-height: calc(100dvh - 32px);
-    margin: auto;
+    max-height: max(0px, calc(100dvh - var(--basket-bottom-offset) - 32px));
+    margin: 0 auto;
     padding: 0;
     border: none;
     border-radius: 30px;
     background-color: var(--color-dark);
     color: var(--color-primary-light);
-}
-
-.mobile-basket::backdrop {
-    background-color: rgba(0, 0, 0, 0.3);
 }
 
 .mobile-basket-content {
@@ -195,12 +196,14 @@ body:has(.order-confirmation[open]) {
 
 /* Dialog animations */
 
-.mobile-basket[open],
+.mobile-basket[open] {
+    animation: mobileBasketSlideIn 300ms ease-out forwards;
+}
+
 .order-confirmation[open] {
     animation: dialogSlideIn 300ms ease-out forwards;
 }
 
-.mobile-basket[open]::backdrop,
 .order-confirmation[open]::backdrop {
     animation: backdropFadeIn 300ms ease-out forwards;
 }
@@ -211,9 +214,20 @@ body:has(.order-confirmation[open]) {
     pointer-events: none;
 }
 
-.mobile-basket[open].closing::backdrop,
 .order-confirmation[open].closing::backdrop {
     animation: backdropFadeOut 150ms ease-in forwards;
+}
+
+@keyframes mobileBasketSlideIn {
+    from {
+        clip-path: inset(100% 0 0 0);
+        opacity: 0;
+    }
+
+    to {
+        clip-path: inset(0);
+        opacity: 1;
+    }
 }
 
 @keyframes dialogSlideIn {
@@ -330,7 +344,7 @@ body:has(.order-confirmation[open]) {
 
 /* Small viewport heights */
 
-@media (max-height: 650px) {
+@media (max-height: 800px) {
 
     .mobile-basket-content {
         gap: 12px;
@@ -364,14 +378,12 @@ body:has(.order-confirmation[open]) {
 @media (prefers-reduced-motion: reduce) {
 
     .mobile-basket[open],
-    .mobile-basket[open]::backdrop,
     .order-confirmation[open],
     .order-confirmation[open]::backdrop {
         animation: none;
     }
 
     .mobile-basket[open].closing,
-    .mobile-basket[open].closing::backdrop,
     .order-confirmation[open].closing,
     .order-confirmation[open].closing::backdrop {
         animation: none;

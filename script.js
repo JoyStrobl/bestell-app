@@ -356,7 +356,7 @@ function clearBasket() {
 function initMobileNavigation() {
     const basketButton = document.getElementById("mobileBasketButton");
 
-    basketButton.addEventListener("click", openMobileBasket);
+    basketButton.addEventListener("click", toggleMobileBasket);
     window.addEventListener("resize", checkScreenWidth);
 }
 
@@ -373,6 +373,8 @@ function updateBasketCount() {
 function checkScreenWidth() {
     if (window.innerWidth > 1100) {
         finishClosingMobileBasket();
+    } else {
+        updateMobileBasketPosition();
     }
 }
 
@@ -380,16 +382,26 @@ function checkScreenWidth() {
 /* Mobile basket */
 
 function initMobileBasket() {
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    mobileBasket.addEventListener("cancel", handleMobileBasketCancel);
+    window.addEventListener("scroll", updateMobileBasketPosition);
+    document.addEventListener("keydown", handleMobileBasketKeydown);
 }
 
 
-function handleMobileBasketCancel(event) {
-    event.preventDefault();
+function handleMobileBasketKeydown(event) {
+    if (event.key === "Escape") {
+        closeMobileBasket();
+    }
+}
 
-    closeMobileBasket();
+
+function toggleMobileBasket() {
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    if (mobileBasket.open) {
+        closeMobileBasket();
+    } else {
+        openMobileBasket();
+    }
 }
 
 
@@ -415,7 +427,8 @@ function openMobileBasket() {
     mobileBasket.classList.remove("closing");
 
     renderMobileBasket();
-    mobileBasket.showModal();
+    updateMobileBasketPosition();
+    mobileBasket.show();
 }
 
 
@@ -442,6 +455,29 @@ function finishClosingMobileBasket() {
     }
 
     mobileBasket.classList.remove("closing");
+}
+
+
+/* Mobile basket position */
+
+function updateMobileBasketPosition() {
+    const mobileBasket = document.getElementById("mobileBasket");
+    const bottomOffset = getMobileBasketBottomOffset();
+
+    mobileBasket.style.setProperty(
+        "--basket-bottom-offset", bottomOffset + "px"
+    );
+}
+
+
+function getMobileBasketBottomOffset() {
+    const navigation = document.getElementById("mobileNavigation");
+    const footer = document.querySelector(".footer");
+    const navigationTop = navigation.getBoundingClientRect().top;
+    const footerTop = footer.getBoundingClientRect().top;
+    const availableBottom = Math.min(navigationTop, footerTop);
+
+    return Math.max(0, window.innerHeight - availableBottom);
 }
 
 
@@ -480,6 +516,11 @@ function placeOrder() {
 
 
 function completeOrder() {
+    if (getBasketAmount() === 0) {
+        return;
+    }
+
+    finishClosingMobileBasket();
     hideBasket();
     clearBasket();
     openOrderConfirmation();
