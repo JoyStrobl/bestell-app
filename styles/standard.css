@@ -1,0 +1,173 @@
+/* Design variables */
+
+:root {
+    /* Colors */
+    --color-primary: #E76C1F;
+    --color-primary-light: #FDEADC;
+    --color-primary-soft: #FACAAC;
+
+    --color-dark: #363534;
+    --color-gray: #726D6D;
+    --color-gray-light: #D9D9D9;
+
+    --color-white: #FFFFFF;
+    --color-offwhite: #FBFBFB;
+
+    /* Font families */
+    --font-primary: "Palanquin", sans-serif;
+    --font-heading: "Palanquin Dark", sans-serif;
+    --font-secondary: "Figtree", sans-serif;
+
+    /* Font sizes */
+    --font-size-16: 16px;
+    --font-size-18: 18px;
+    --font-size-20: 20px;
+    --font-size-22: 22px;
+    --font-size-24: 24px;
+    --font-size-32: 32px;
+    --font-size-36: 36px;
+    --font-size-40: 40px;
+    --font-size-48: 48px;
+
+    /* Font weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Spacing */
+    --spacing-8: 8px;
+    --spacing-10: 10px;
+    --spacing-12: 12px;
+    --spacing-15: 15px;
+    --spacing-16: 16px;
+    --spacing-24: 24px;
+    --spacing-32: 32px;
+    --spacing-48: 48px;
+    --spacing-64: 64px;
+
+    /* Border radius */
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 16px;
+    --radius-round: 50%;
+
+    /* Layout */
+    --max-width: 1440px;
+    --header-height: 128px;
+    --footer-height: 128px;
+    --basket-width: 435px;
+    --mobile-navigation-height: 78px;
+}
+
+
+/* Global reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-primary);
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.2;
+    color: var(--color-dark);
+    background-color: var(--color-white);
+}
+
+main {
+    flex: 1;
+}
+
+
+/* Headings */
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-48);
+    font-weight: var(--font-weight-bold);
+}
+
+h2 {
+    font-size: var(--font-size-32);
+    font-weight: var(--font-weight-bold);
+}
+
+h3 {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* Links */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Buttons */
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+
+/* Images */
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* Content container */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* Keyboard navigation */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+
+/* Responsive basics */
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 79px;
+    }
+
+    h1 {
+        font-size: var(--font-size-40);
+    }
+
+    h2 {
+        font-size: var(--font-size-24);
+    }
+
+    h3 {
+        font-size: var(--font-size-22);
+    }
+}

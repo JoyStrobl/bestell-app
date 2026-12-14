@@ -1,0 +1,85 @@
+/* Palanquin */
+
+@font-face {
+    font-family: "Palanquin";
+    src: url("../assets/fonts/Palanquin-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Palanquin";
+    src: url("../assets/fonts/Palanquin-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Palanquin";
+    src: url("../assets/fonts/Palanquin-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Palanquin";
+    src: url("../assets/fonts/Palanquin-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Palanquin Dark */
+
+@font-face {
+    font-family: "Palanquin Dark";
+    src: url("../assets/fonts/PalanquinDark-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Palanquin Dark";
+    src: url("../assets/fonts/PalanquinDark-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Figtree */
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../assets/fonts/Figtree-Variable.ttf") format("truetype");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Paytone One */
+
+@font-face {
+    font-family: "Paytone One";
+    src: url("../assets/fonts/PaytoneOne-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Quintessential */
+
+@font-face {
+    font-family: "Quintessential";
+    src: url("../assets/fonts/Quintessential-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}

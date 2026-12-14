@@ -1,0 +1,219 @@
+/* Basket */
+
+.basket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    min-height: min(794px, 100dvh);
+    max-height: 100dvh;
+    overflow-y: auto;
+    padding: 64px 32px 32px;
+    border-radius: 30px 0 0 30px;
+    background-color: var(--color-dark);
+    color: var(--color-primary-light);
+}
+
+.basket-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+
+/* Empty basket */
+
+.basket-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+    width: 100%;
+    text-align: center;
+}
+
+.basket-empty p {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.basket-empty img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+
+/* Basket items */
+
+.basket-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.basket-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: var(--color-primary-light);
+    color: var(--color-dark);
+}
+
+.basket-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.basket-item-heading h3 {
+    min-width: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.basket-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* Delete button */
+
+.delete-button {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.delete-button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* Quantity */
+
+.basket-quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.basket-quantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 29px;
+    border: none;
+    background-color: transparent;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.basket-quantity button:hover {
+    color: var(--color-primary);
+}
+
+
+/* Basket summary */
+
+.basket-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-white);
+}
+
+.basket-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.basket-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* Order button */
+
+.order-button {
+    align-self: center;
+    width: 233px;
+    max-width: 100%;
+    min-height: 53px;
+    margin-top: 24px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 60px;
+    background-color: var(--color-primary);
+    color: var(--color-offwhite);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.order-button:hover {
+    background-color: var(--color-primary-soft);
+    color: var(--color-dark);
+}
+
+.order-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Smaller desktop screens */
+
+@media (max-width: 1300px) {
+
+    .basket {
+        padding: 48px 24px 24px;
+    }
+
+}
+
+
+/* Smaller viewport heights */
+
+@media (max-height: 800px) {
+
+    .basket {
+        gap: 24px;
+        padding-top: 32px;
+    }
+
+    .basket-empty {
+        gap: 40px;
+    }
+
+}

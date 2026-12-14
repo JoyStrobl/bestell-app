@@ -1,0 +1,23 @@
+# Environment
+.env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Figma exports
+figma_analysis.json
+figma_design.json
+figma_design_complete.json
+figma_design.py
+figma_export.py
+figma_frames.py
+
+# Temporary files
+fürchatgpt
+fürchatgpt.zip
+
+# Operating system
+.DS_Store
+Thumbs.db

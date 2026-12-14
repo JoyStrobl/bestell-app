@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BurgerHouse | BestellApp</title>
+
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/menu-logo-white.svg">
+
+    <link rel="stylesheet" href="./styles/fonts.css">
+    <link rel="stylesheet" href="./styles/standard.css">
+    <link rel="stylesheet" href="./styles/assets.css">
+    <link rel="stylesheet" href="./styles/basket.css">
+    <link rel="stylesheet" href="./styles/dialog.css">
+    <link rel="stylesheet" href="./styles/navigation.css">
+    <link rel="stylesheet" href="./styles/footer.css">
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./scripts/db.js" defer></script>
+    <script src="./scripts/template.js" defer></script>
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content container">
+
+            <a href="./index.html" class="header-logo">
+                <img src="./assets/icons/logo-bestellapp.svg" alt="BestellApp">
+            </a>
+
+            <div class="header-menu">
+                <img src="./assets/icons/menu.png" alt="Menu">
+            </div>
+
+        </div>
+    </header>
+
+    <main class="main container">
+
+        <section id="restaurant" class="restaurant">
+
+            <div class="restaurant-hero">
+                <img class="restaurant-image"
+                    src="./assets/img/hero.png"
+                    alt="Freshly prepared food">
+
+                <img class="restaurant-logo"
+                    src="./assets/icons/burger-logo.png"
+                    alt="BurgerHouse logo">
+            </div>
+
+            <div class="restaurant-info">
+
+                <div class="restaurant-title">
+
+                    <h1><span>Burger</span>House</h1>
+
+                    <div class="restaurant-rating">
+                        <img src="./assets/icons/star.png" alt="Star">
+                        <span>4,1</span>
+                        <span>(317)</span>
+                    </div>
+
+                </div>
+
+                <p>The best of Burgers, Pizza, and Greens, all in one great place.</p>
+
+            </div>
+
+        </section>
+
+        <nav id="categoryNavigation" class="category-navigation">
+
+            <a href="#burger">
+                <img src="./assets/icons/burger-icon.svg" alt="">
+                <span>Burger</span>
+            </a>
+
+            <a href="#pizza">
+                <img src="./assets/icons/pizza-icon.svg" alt="">
+                <span>Pizza (30cm)</span>
+            </a>
+
+            <a href="#salad">
+                <img src="./assets/icons/salad-icon.svg" alt="">
+                <span>Salad</span>
+            </a>
+
+        </nav>
+
+        <div class="order-layout">
+
+            <section id="dishList" class="dish-list"></section>
+
+            <aside class="basket-wrapper">
+                <section id="basket" class="basket"></section>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-content container">
+
+            <div class="footer-copyright">
+                <img src="./assets/icons/copyright.svg" alt="Copyright">
+                <span>2025 BurgerHouse</span>
+            </div>
+
+            <div class="footer-links">
+                <span>Imprint</span>
+                <span>Cookie Preferences</span>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <nav id="mobileNavigation" class="mobile-navigation">
+
+        <a href="#restaurant" class="mobile-nav-item active">
+            <img src="./assets/icons/house-white.svg" alt="Home">
+
+        </a>
+
+        <div class="mobile-nav-item">
+            <img src="./assets/icons/person-white.svg" alt="Profile">
+    
+        </div>
+
+        <div class="mobile-nav-item">
+            <img src="./assets/icons/menu-logo-white.svg" alt="Menu">
+
+        </div>
+
+        <button class="mobile-nav-item" id="mobileBasketButton">
+
+            <div class="mobile-basket-icon">
+                <img src="./assets/icons/shoppingcart-white.svg" alt="Basket">
+                <span id="basketCount" class="basket-count" hidden>0</span>
+            </div>
+
+        </button>
+
+    </nav>
+
+    <dialog id="mobileBasket" class="mobile-basket"
+        aria-label="Your Basket"></dialog>
+
+    <dialog id="orderConfirmation" class="order-confirmation"
+        aria-label="Order confirmation"></dialog>
+
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+/* Order confirmation */
+
+.order-confirmation {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 415px;
+    max-width: calc(100% - 32px);
+    min-height: 269px;
+    padding: 32px 40px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--color-dark);
+    color: var(--color-primary-light);
+}
+
+.order-confirmation::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+
+/* Confirmation content */
+
+.confirmation-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    min-height: 205px;
+    text-align: center;
+}
+
+.confirmation-image {
+    width: 70px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.confirmation-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.confirmation-content p {
+    margin-top: -26px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+
+/* Close button */
+
+.close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-color: transparent;
+    color: var(--color-primary-light);
+    font-size: 24px;
+    line-height: 1;
+}
+
+
+/* Mobile basket dialog */
+
+.mobile-basket {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 343px;
+    max-width: calc(100% - 32px);
+    height: 707px;
+    max-height: calc(100dvh - 32px);
+    padding: 24px 16px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--color-dark);
+    color: var(--color-primary-light);
+}
+
+.mobile-basket::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.mobile-basket-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+    padding-top: 24px;
+}
+
+.mobile-basket .close-button {
+    top: -8px;
+    right: 0;
+}
+
+.mobile-basket .basket-title {
+    flex-shrink: 0;
+    font-size: 32px;
+}
+
+.mobile-basket .basket-items {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.mobile-basket .basket-item {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.mobile-basket .basket-item-heading h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.mobile-basket .basket-item-bottom {
+    font-size: 20px;
+}
+
+.mobile-basket .basket-quantity {
+    font-size: 22px;
+}
+
+.mobile-basket .basket-summary {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.mobile-basket .basket-summary-row {
+    font-size: 18px;
+}
+
+.mobile-basket .basket-total {
+    margin-top: 8px;
+    font-size: 22px;
+}
+
+.mobile-basket .order-button {
+    width: 100%;
+    margin-top: 16px;
+    font-size: 24px;
+}
+
+.mobile-basket .basket-empty {
+    flex: 1;
+    justify-content: center;
+    gap: 48px;
+}
+
+.mobile-basket .basket-empty p {
+    font-size: 22px;
+}
+
+.mobile-basket .basket-empty img {
+    width: 100px;
+    height: 100px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .order-confirmation {
+        width: 340px;
+        min-height: 255px;
+        padding: 24px;
+    }
+
+    .confirmation-content {
+        min-height: 207px;
+    }
+
+    .confirmation-content h2 {
+        font-size: 28px;
+    }
+
+    .confirmation-content p {
+        font-size: 20px;
+    }
+
+}
+
+
+/* Small smartphones */
+
+@media (max-width: 360px) {
+
+    .order-confirmation {
+        padding: 16px;
+    }
+
+    .confirmation-content h2 {
+        font-size: 24px;
+    }
+
+    .confirmation-content p {
+        font-size: 18px;
+    }
+
+    .mobile-basket {
+        padding: 16px 12px;
+    }
+
+    .mobile-basket-content {
+        gap: 16px;
+    }
+
+    .mobile-basket .basket-title {
+        font-size: 28px;
+    }
+
+    .mobile-basket .basket-item-heading h3 {
+        font-size: 18px;
+    }
+
+    .mobile-basket .basket-item-bottom {
+        font-size: 18px;
+    }
+
+    .mobile-basket .order-button {
+        font-size: 22px;
+    }
+
+}
+
+
+/* Small viewport heights */
+
+@media (max-height: 500px) {
+
+    .mobile-basket-content {
+        height: auto;
+        min-height: 100%;
+    }
+
+    .mobile-basket .basket-items {
+        flex: none;
+        max-height: 180px;
+    }
+
+    .mobile-basket .basket-empty {
+        gap: 16px;
+    }
+
+}
