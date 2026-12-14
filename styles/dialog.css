@@ -1,19 +1,22 @@
 /* Mobile basket */
 
 .mobile-basket {
-    position: sticky;
+    position: fixed;
     bottom: 94px;
+    left: 0;
+    right: 0;
     z-index: 9;
     width: 343px;
     max-width: calc(100% - 32px);
     height: 707px;
     max-height: calc(100dvh - 110px);
-    margin: 0 auto 16px;
+    margin: 0 auto;
     padding: 0;
     border: none;
     border-radius: 30px;
     background-color: var(--color-dark);
     color: var(--color-primary-light);
+    overflow-y: auto;
 }
 
 .mobile-basket-content {

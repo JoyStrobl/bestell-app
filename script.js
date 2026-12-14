@@ -380,6 +380,8 @@ function checkScreenWidth() {
 
 function initMobileBasket() {
     document.addEventListener("keydown", handleMobileBasketKeydown);
+    window.addEventListener("scroll", resizeMobileBasket);
+    window.addEventListener("resize", resizeMobileBasket);
 }
 
 
@@ -391,10 +393,21 @@ function handleMobileBasketKeydown(event) {
 
 
 function toggleMobileBasket() {
-    document.getElementById("mobileBasket").classList.toggle("d-none");
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    mobileBasket.classList.toggle("d-none");
+    resizeMobileBasket();
 }
 
+function resizeMobileBasket() {
+    const basket = document.getElementById("mobileBasket");
+    const footer = document.querySelector(".footer");
+    const footerTop = footer.getBoundingClientRect().top;
+    const availableHeight = Math.min(window.innerHeight - 78, footerTop);
 
+    basket.style.bottom = window.innerHeight - availableHeight + 16 + "px";
+    basket.style.maxHeight = Math.max(0, availableHeight - 32) + "px";
+}
 function renderMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
     const scrollPosition = getBasketScrollPosition(mobileBasket);
