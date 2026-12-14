@@ -5,6 +5,7 @@
 }
 
 .mobile-nav-item {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14,37 +15,91 @@
     padding: 8px 0;
     border: none;
     background-color: transparent;
+    cursor: pointer;
 }
+
+
+/* Navigation icons */
 
 .mobile-nav-item img {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    border-radius: 6px;
     object-fit: contain;
+    transition: background-color 150ms ease;
 }
 
 
-/* Basket icon */
+/* Home */
+
+.mobile-nav-item:hover img[src*="house-white"] {
+    content: url("../assets/icons/house-orange.svg");
+    background-color: var(--color-white);
+}
+
+
+/* Profile */
+
+.mobile-nav-item:hover img[src*="person-white"] {
+    content: url("../assets/icons/person-orange.svg");
+    background-color: var(--color-white);
+}
+
+
+/* Orders */
+
+.mobile-nav-item:hover img[src*="menu-logo-white"] {
+    content: url("../assets/icons/menu-logo-orange.svg");
+    background-color: var(--color-white);
+}
+
+
+/* Basket */
 
 .mobile-basket-icon {
     position: relative;
-}
-
-.basket-count {
-    position: absolute;
-    top: -6px;
-    right: -10px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+
+/* Basket hover */
+
+#mobileBasketButton:hover img {
+    content: url("../assets/icons/shoppingcart-orange.svg");
+    background-color: var(--color-white);
+}
+
+
+/* Selected basket */
+
+#mobileBasketButton:has(.basket-count:not([hidden])) img,
+#mobileBasketButton:has(.basket-count:not([hidden])):hover img,
+#mobileBasketButton:active img,
+#mobileBasketButton:focus img {
+    content: url("../assets/icons/shoppingcart-orange-no-background.svg");
+    background-color: transparent;
+}
+
+
+/* Basket count */
+
+.basket-count {
+    position: absolute;
+    top: 0;
+    right: -4px;
     min-width: 22px;
     height: 22px;
     padding: 2px 5px;
-    border-radius: 20px;
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    border-radius: 50px;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
     font-size: 16px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 18px;
+    text-align: center;
 }
 
 .basket-count[hidden] {
@@ -86,8 +141,19 @@
     }
 
     .mobile-nav-item img {
-        width: 28px;
-        height: 28px;
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-nav-item img {
+        transition: none;
     }
 
 }

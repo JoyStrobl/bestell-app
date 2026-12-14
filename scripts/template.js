@@ -5,11 +5,24 @@ function getCategoryTemplate(category) {
         <section id="${category.id}" class="dish-category">
             <div class="category-heading">
                 <img src="${category.image}" alt="">
-                <h2>${category.id === "burger" ? "Burger & Sandwiches" : category.name}</h2>
+                <h2>${getCategoryTitle(category)}</h2>
             </div>
             <div id="${category.id}Dishes" class="category-dishes"></div>
         </section>
     `;
+}
+
+
+function getCategoryTitle(category) {
+    if (category.id === "burger") {
+        return "Burger & Sandwiches";
+    }
+
+    if (category.id === "pizza") {
+        return 'Pizza <span style="font-weight: 400;">(30cm)</span>';
+    }
+
+    return category.name;
 }
 
 
@@ -25,9 +38,29 @@ function getDishTemplate(dish) {
             </div>
             <div class="dish-bottom">
                 <span class="dish-price">${formatPrice(dish.price)}</span>
-                <button class="add-button" onclick="addToBasket(${dish.id})">Add to basket</button>
+                ${getAddButtonTemplate(dish)}
             </div>
         </article>`;
+}
+
+
+function getAddButtonTemplate(dish) {
+    return `
+        <button id="addButton${dish.id}"
+            class="add-button ${dish.amount > 0 ? "added" : ""}"
+            onclick="addToBasket(${dish.id})">
+            ${getAddButtonText(dish)}
+        </button>
+    `;
+}
+
+
+function getAddButtonText(dish) {
+    if (dish.amount > 0) {
+        return "Added " + dish.amount;
+    }
+
+    return "Add to basket";
 }
 
 
@@ -49,7 +82,7 @@ function getEmptyBasketTemplate() {
             <p>Nothing here yet.<br>
                 Go ahead and choose something delicious!
             </p>
-            <img src="./assets/icons/shoppingcart-white.svg" alt="">
+            <img src="./assets/icons/shopping-cart.svg" alt="">
         </div>
     `;
 }
@@ -70,40 +103,68 @@ function getFilledBasketTemplate() {
 function getBasketItemTemplate(dish) {
     return `
         <article class="basket-item">
-            <div class="basket-item-heading">
-                <h3>${dish.amount} x ${dish.name}</h3>
-                ${getDeleteButtonTemplate(dish)}
-            </div>
+            ${getBasketItemHeadingTemplate(dish)}
             <div class="basket-item-bottom">
                 ${getQuantityTemplate(dish)}
                 <span>${formatPrice(dish.price * dish.amount)}</span>
             </div>
-        </article>`;
-}
-
-
-function getDeleteButtonTemplate(dish) {
-    return `
-        <button class="delete-button" onclick="deleteFromBasket(${dish.id})"
-            aria-label="Remove ${dish.name}">
-            <img src="./assets/icons/delete-black.svg" alt="">
-        </button>
+        </article>
     `;
 }
 
 
+function getBasketItemHeadingTemplate(dish) {
+    return `
+        <div class="basket-item-heading">
+            <h3>${dish.amount} x ${dish.name}</h3>
+            ${dish.amount > 1 ? getDeleteButtonTemplate(dish) : ""}
+        </div>
+    `;
+}
+
+
+/* Basket quantity */
+
 function getQuantityTemplate(dish) {
     return `
         <div class="basket-quantity">
-            <button onclick="removeFromBasket(${dish.id})"
-                aria-label="Decrease quantity">−</button>
+            ${getRemoveButtonTemplate(dish)}
             <span>${dish.amount}</span>
-            <button onclick="addToBasket(${dish.id})"
+            <button class="quantity-button"
+                onclick="addToBasket(${dish.id})"
                 aria-label="Increase quantity">+</button>
         </div>
     `;
 }
 
+
+function getRemoveButtonTemplate(dish) {
+    if (dish.amount === 1 && dish.showDelete) {
+        return getDeleteButtonTemplate(dish);
+    }
+
+    return `
+        <button class="quantity-button"
+            onclick="removeFromBasket(${dish.id})"
+            aria-label="Decrease quantity">-</button>
+    `;
+}
+
+
+function getDeleteButtonTemplate(dish) {
+    return `
+        <button class="delete-button"
+            onclick="deleteFromBasket(${dish.id})"
+            aria-label="Remove ${dish.name}">
+            <img src="./assets/icons/delete-black.svg" alt="">
+            <img src="./assets/icons/delete-orange.svg"
+                class="delete-hover-icon" alt="">
+        </button>
+    `;
+}
+
+
+/* Basket summary */
 
 function getBasketSummaryTemplate() {
     return `

@@ -100,6 +100,9 @@
     line-height: 1.2;
 }
 
+
+/* Restaurant rating */
+
 .restaurant-rating {
     display: flex;
     align-items: center;
@@ -107,10 +110,10 @@
     align-self: center;
     flex-shrink: 0;
     gap: 8px;
-    padding: 4px 6px;
+    padding: 4px 5px;
     border-radius: 4px;
     background-color: var(--color-primary-soft);
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1;
     transform: translateY(5px);
@@ -120,6 +123,11 @@
     width: 24px;
     height: 24px;
     object-fit: contain;
+}
+
+.restaurant-rating span:last-child {
+    color: var(--color-gray);
+    font-size: 18px;
 }
 
 
@@ -204,7 +212,7 @@
 
 .dish-card {
     display: grid;
-    grid-template-columns: 207px minmax(0, 1fr) auto;
+    grid-template-columns: 207px minmax(0, 1fr) 120px;
     align-items: stretch;
     gap: 15px;
     width: 100%;
@@ -226,7 +234,9 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
+    text-align: left;
 }
 
 .dish-info h3 {
@@ -298,7 +308,7 @@
     }
 
     .dish-card {
-        grid-template-columns: 160px minmax(0, 1fr) auto;
+        grid-template-columns: 160px minmax(0, 1fr) 120px;
     }
 
     .dish-image {
@@ -338,36 +348,11 @@
     }
 
     .dish-card {
-        grid-template-columns: 207px minmax(0, 1fr) auto;
+        grid-template-columns: 207px minmax(0, 1fr) 120px;
     }
 
     .dish-image {
         width: 207px;
-    }
-
-    .category-navigation {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 32px;
-        min-height: 60px;
-        padding: 12px 16px;
-        background-color: var(--color-primary-light);
-    }
-
-    .category-navigation a {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 18px;
-        font-weight: 700;
-    }
-
-    .category-navigation img {
-        width: 28px;
-        height: 28px;
-        object-fit: contain;
     }
 
     .dish-list {
@@ -425,25 +410,16 @@
     }
 
     .restaurant-title h1 span {
-        color: var(--color-dark);
+        color: var(--color-primary);
     }
 
     .restaurant-rating {
-        border-radius: 20px;
+        border-radius: 4px;
         transform: none;
     }
 
     .restaurant-info p {
         font-size: 22px;
-    }
-
-    .category-navigation {
-        gap: 16px;
-    }
-
-    .category-navigation a {
-        gap: 6px;
-        font-size: 16px;
     }
 
     .dish-list {
@@ -480,7 +456,11 @@
         width: 100%;
         height: 60px;
         background-color: var(--color-primary);
-        font-size: 28px;
+        font-size: 32px;
+    }
+
+    .category-heading h2 span {
+        margin-left: 6px;
     }
 
     .category-dishes {
@@ -528,20 +508,6 @@
 
     .restaurant-info p {
         font-size: 20px;
-    }
-
-    .category-navigation {
-        gap: 8px;
-        padding: 12px 8px;
-    }
-
-    .category-navigation a {
-        gap: 4px;
-    }
-
-    .category-navigation img {
-        width: 24px;
-        height: 24px;
     }
 
     .category-heading h2 {

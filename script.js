@@ -1,10 +1,18 @@
+let confirmationTimeout;
+
+
+/* Initialization */
+
 function init() {
     renderCategories();
     renderDishes();
     renderBasket();
     initMobileNavigation();
+    initOrderConfirmation();
 }
 
+
+/* Dishes */
 
 function renderCategories() {
     const dishList = document.getElementById("dishList");
@@ -26,12 +34,26 @@ function renderDishes() {
 }
 
 
+/* Basket */
+
 function renderBasket() {
     const basket = document.getElementById("basket");
     basket.innerHTML = getBasketTemplate();
 
     renderMobileBasket();
     updateBasketCount();
+    updateAddButtons();
+}
+
+
+function updateAddButtons() {
+    for (let i = 0; i < myDishes.length; i++) {
+        const dish = myDishes[i];
+        const button = document.getElementById("addButton" + dish.id);
+
+        button.textContent = getAddButtonText(dish);
+        button.classList.toggle("added", dish.amount > 0);
+    }
 }
 
 
@@ -50,7 +72,10 @@ function getBasketItems() {
 
 function addToBasket(dishId) {
     const dish = getDishById(dishId);
+
     dish.amount++;
+    dish.showDelete = false;
+
     renderBasket();
 }
 
@@ -58,8 +83,11 @@ function addToBasket(dishId) {
 function removeFromBasket(dishId) {
     const dish = getDishById(dishId);
 
-    if (dish.amount > 0) {
+    if (dish.amount > 1) {
         dish.amount--;
+        dish.showDelete = false;
+    } else if (dish.amount === 1) {
+        dish.showDelete = true;
     }
 
     renderBasket();
@@ -68,7 +96,10 @@ function removeFromBasket(dishId) {
 
 function deleteFromBasket(dishId) {
     const dish = getDishById(dishId);
+
     dish.amount = 0;
+    dish.showDelete = false;
+
     renderBasket();
 }
 
@@ -81,6 +112,8 @@ function getDishById(dishId) {
     }
 }
 
+
+/* Price calculation */
 
 function getSubtotal() {
     let subtotal = 0;
@@ -121,6 +154,7 @@ function getBasketAmount() {
 function clearBasket() {
     for (let i = 0; i < myDishes.length; i++) {
         myDishes[i].amount = 0;
+        myDishes[i].showDelete = false;
     }
 
     renderBasket();
@@ -188,6 +222,22 @@ function closeMobileBasket() {
 }
 
 
+/* Basket visibility */
+
+function hideBasket() {
+    const basket = document.getElementById("basket");
+
+    basket.classList.add("basket-hidden");
+}
+
+
+function showBasket() {
+    const basket = document.getElementById("basket");
+
+    basket.classList.remove("basket-hidden");
+}
+
+
 /* Order */
 
 function placeOrder() {
@@ -196,23 +246,60 @@ function placeOrder() {
     }
 
     closeMobileBasket();
-    clearBasket();
+    hideBasket();
     openOrderConfirmation();
+
+    setTimeout(clearBasket, 150);
+}
+
+
+/* Order confirmation */
+
+function initOrderConfirmation() {
+    const dialog = document.getElementById("orderConfirmation");
+
+    dialog.addEventListener("cancel", handleConfirmationCancel);
+}
+
+
+function handleConfirmationCancel(event) {
+    event.preventDefault();
+    closeOrderConfirmation();
 }
 
 
 function openOrderConfirmation() {
     const dialog = document.getElementById("orderConfirmation");
 
+    clearTimeout(confirmationTimeout);
+    dialog.classList.remove("closing");
     dialog.innerHTML = getOrderConfirmationTemplate();
     dialog.showModal();
+
+    confirmationTimeout = setTimeout(closeOrderConfirmation, 5000);
 }
 
 
 function closeOrderConfirmation() {
     const dialog = document.getElementById("orderConfirmation");
 
+    clearTimeout(confirmationTimeout);
+
+    if (!dialog.open || dialog.classList.contains("closing")) {
+        return;
+    }
+
+    dialog.classList.add("closing");
+    showBasket();
+    setTimeout(finishClosingConfirmation, 150);
+}
+
+
+function finishClosingConfirmation() {
+    const dialog = document.getElementById("orderConfirmation");
+
     dialog.close();
+    dialog.classList.remove("closing");
 }
 
 

@@ -4,7 +4,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 115px;
+    width: fit-content;
     min-height: 30px;
     padding: 5px 8px;
     border: none;
@@ -15,14 +15,85 @@
     font-size: 16px;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
+    transition: color 150ms ease,
+                box-shadow 150ms ease;
 }
+
+
+/* Hover */
 
 .add-button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
-.add-button:active {
-    transform: scale(0.96);
+
+/* Added to basket */
+
+.add-button.added {
+    color: var(--color-primary);
+    box-shadow: none;
+}
+
+.add-button.added:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Stable dish card layout */
+
+.dish-card .dish-info {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+}
+
+.dish-card .dish-info h3,
+.dish-card .dish-info p {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+
+/* Desktop */
+
+@media (min-width: 769px) {
+
+    .dish-list .dish-card {
+        grid-template-columns: 207px minmax(0, 1fr) 120px;
+    }
+
+    .dish-card .dish-bottom {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* Smaller desktop screens */
+
+@media (min-width: 1101px) and (max-width: 1300px) {
+
+    .dish-list .dish-card {
+        grid-template-columns: 160px minmax(0, 1fr) 120px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .add-button {
+        transition: none;
+    }
+
 }
