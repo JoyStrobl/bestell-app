@@ -1,4 +1,5 @@
 let confirmationTimeout;
+let mobileBasketTimeout;
 let basketOrder = [];
 
 
@@ -9,28 +10,90 @@ function init() {
     renderDishes();
     renderBasket();
     initMobileNavigation();
+    initMobileBasket();
     initOrderConfirmation();
 }
 
 
-/* Dishes */
+/* Dish categories */
 
 function renderCategories() {
     const dishList = document.getElementById("dishList");
     dishList.innerHTML = "";
 
     for (let i = 0; i < categories.length; i++) {
-        dishList.innerHTML += getCategoryTemplate(categories[i]);
+        const category = categories[i];
+        const title = getCategoryTitle(category);
+        dishList.innerHTML += getCategoryTemplate(category, title);
     }
 }
 
 
+function getCategoryTitle(category) {
+    if (category.id === "burger") {
+        return "Burger & Sandwiches";
+    }
+
+    if (category.id === "pizza") {
+        return getPizzaTitleTemplate();
+    }
+
+    return category.name;
+}
+
+
+/* Dish cards */
+
 function renderDishes() {
     for (let i = 0; i < myDishes.length; i++) {
         const dish = myDishes[i];
-        const categoryContainer = document.getElementById(dish.category + "Dishes");
+        const container = document.getElementById(dish.category + "Dishes");
+        container.innerHTML += createDishContent(dish);
+    }
+}
 
-        categoryContainer.innerHTML += getDishTemplate(dish);
+
+function createDishContent(dish) {
+    const price = formatPrice(dish.price);
+    const addButton = createAddButton(dish);
+
+    return getDishTemplate(dish, price, addButton);
+}
+
+
+function createAddButton(dish) {
+    const buttonClass = getAddButtonClass(dish);
+    const buttonText = getAddButtonText(dish);
+
+    return getAddButtonTemplate(dish.id, buttonClass, buttonText);
+}
+
+
+function getAddButtonClass(dish) {
+    if (dish.amount > 0) {
+        return "added";
+    }
+
+    return "";
+}
+
+
+function getAddButtonText(dish) {
+    if (dish.amount > 0) {
+        return "Added " + dish.amount;
+    }
+
+    return "Add to basket";
+}
+
+
+function updateAddButtons() {
+    for (let i = 0; i < myDishes.length; i++) {
+        const dish = myDishes[i];
+        const button = document.getElementById("addButton" + dish.id);
+
+        button.textContent = getAddButtonText(dish);
+        button.classList.toggle("added", dish.amount > 0);
     }
 }
 
@@ -41,7 +104,7 @@ function renderBasket() {
     const basket = document.getElementById("basket");
     const scrollPosition = getBasketScrollPosition(basket);
 
-    basket.innerHTML = getBasketTemplate();
+    basket.innerHTML = createBasketContent();
 
     restoreBasketScrollPosition(basket, scrollPosition);
     renderMobileBasket();
@@ -49,6 +112,67 @@ function renderBasket() {
     updateAddButtons();
 }
 
+
+function createBasketContent() {
+    if (getBasketAmount() === 0) {
+        return getBasketTemplate(getEmptyBasketTemplate());
+    }
+
+    return getBasketTemplate(createFilledBasket());
+}
+
+
+function createFilledBasket() {
+    const items = getBasketItems();
+    const summary = createBasketSummary();
+
+    return getFilledBasketTemplate(items, summary);
+}
+
+
+function getBasketItems() {
+    let content = "";
+
+    for (let i = 0; i < basketOrder.length; i++) {
+        const dish = getDishById(basketOrder[i]);
+
+        if (dish.amount > 0) {
+            content += createBasketItem(dish);
+        }
+    }
+
+    return content;
+}
+
+
+function createBasketItem(dish) {
+    const heading = createBasketItemHeading(dish);
+    const quantity = createQuantityControls(dish);
+    const price = formatPrice(getDishTotal(dish));
+
+    return getBasketItemTemplate(heading, quantity, price);
+}
+
+
+function createBasketItemHeading(dish) {
+    const deleteButton = getHeadingDeleteButton(dish);
+
+    return getBasketItemHeadingTemplate(
+        dish.amount, dish.name, deleteButton
+    );
+}
+
+
+function getHeadingDeleteButton(dish) {
+    if (dish.amount > 1) {
+        return getDeleteButtonTemplate(dish.id, dish.name);
+    }
+
+    return "";
+}
+
+
+/* Basket scroll position */
 
 function getBasketScrollPosition(container) {
     const basketItems = container.querySelector(".basket-items");
@@ -70,32 +194,6 @@ function restoreBasketScrollPosition(container, scrollPosition) {
 }
 
 
-function updateAddButtons() {
-    for (let i = 0; i < myDishes.length; i++) {
-        const dish = myDishes[i];
-        const button = document.getElementById("addButton" + dish.id);
-
-        button.textContent = getAddButtonText(dish);
-        button.classList.toggle("added", dish.amount > 0);
-    }
-}
-
-
-function getBasketItems() {
-    let content = "";
-
-    for (let i = 0; i < basketOrder.length; i++) {
-        const dish = getDishById(basketOrder[i]);
-
-        if (dish.amount > 0) {
-            content += getBasketItemTemplate(dish);
-        }
-    }
-
-    return content;
-}
-
-
 /* Basket order */
 
 function addDishToBasketOrder(dishId) {
@@ -114,7 +212,25 @@ function removeDishFromBasketOrder(dishId) {
 }
 
 
-/* Basket quantity */
+/* Basket quantity controls */
+
+function createQuantityControls(dish) {
+    const removeButton = createRemoveButton(dish);
+
+    return getQuantityTemplate(
+        dish.id, dish.amount, removeButton
+    );
+}
+
+
+function createRemoveButton(dish) {
+    if (dish.amount === 1) {
+        return getDeleteButtonTemplate(dish.id, dish.name);
+    }
+
+    return getRemoveButtonTemplate(dish.id);
+}
+
 
 function addToBasket(dishId) {
     const dish = getDishById(dishId);
@@ -158,14 +274,22 @@ function getDishById(dishId) {
 
 /* Price calculation */
 
+function getDishTotal(dish) {
+    const priceInCents = Math.round(dish.price * 100);
+
+    return priceInCents * dish.amount / 100;
+}
+
+
 function getSubtotal() {
-    let subtotal = 0;
+    let subtotalInCents = 0;
 
     for (let i = 0; i < myDishes.length; i++) {
-        subtotal += myDishes[i].price * myDishes[i].amount;
+        const dish = myDishes[i];
+        subtotalInCents += Math.round(dish.price * 100) * dish.amount;
     }
 
-    return subtotal;
+    return subtotalInCents / 100;
 }
 
 
@@ -179,7 +303,29 @@ function getDeliveryCost() {
 
 
 function getTotal() {
-    return getSubtotal() + getDeliveryCost();
+    const subtotal = Math.round(getSubtotal() * 100);
+    const delivery = Math.round(getDeliveryCost() * 100);
+
+    return (subtotal + delivery) / 100;
+}
+
+
+function formatPrice(price) {
+    return price.toFixed(2).replace(".", ",") + "€";
+}
+
+
+/* Basket summary */
+
+function createBasketSummary() {
+    const subtotal = formatPrice(getSubtotal());
+    const delivery = formatPrice(getDeliveryCost());
+    const total = formatPrice(getTotal());
+    const orderButton = getOrderButtonTemplate(total);
+
+    return getBasketSummaryTemplate(
+        subtotal, delivery, total, orderButton
+    );
 }
 
 
@@ -205,18 +351,12 @@ function clearBasket() {
 }
 
 
-function formatPrice(price) {
-    return price.toFixed(2).replace(".", ",") + "€";
-}
-
-
 /* Mobile navigation */
 
 function initMobileNavigation() {
     const basketButton = document.getElementById("mobileBasketButton");
 
     basketButton.addEventListener("click", openMobileBasket);
-
     window.addEventListener("resize", checkScreenWidth);
 }
 
@@ -232,18 +372,33 @@ function updateBasketCount() {
 
 function checkScreenWidth() {
     if (window.innerWidth > 1100) {
-        closeMobileBasket();
+        finishClosingMobileBasket();
     }
 }
 
 
 /* Mobile basket */
 
+function initMobileBasket() {
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    mobileBasket.addEventListener("cancel", handleMobileBasketCancel);
+}
+
+
+function handleMobileBasketCancel(event) {
+    event.preventDefault();
+
+    closeMobileBasket();
+}
+
+
 function renderMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
     const scrollPosition = getBasketScrollPosition(mobileBasket);
+    const content = createBasketContent();
 
-    mobileBasket.innerHTML = getMobileBasketTemplate();
+    mobileBasket.innerHTML = getMobileBasketTemplate(content);
 
     restoreBasketScrollPosition(mobileBasket, scrollPosition);
 }
@@ -252,20 +407,41 @@ function renderMobileBasket() {
 function openMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
 
-    renderMobileBasket();
-
-    if (!mobileBasket.open) {
-        mobileBasket.showModal();
+    if (mobileBasket.open) {
+        return;
     }
+
+    clearTimeout(mobileBasketTimeout);
+    mobileBasket.classList.remove("closing");
+
+    renderMobileBasket();
+    mobileBasket.showModal();
 }
 
 
 function closeMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
 
+    if (!mobileBasket.open || mobileBasket.classList.contains("closing")) {
+        return;
+    }
+
+    mobileBasket.classList.add("closing");
+
+    mobileBasketTimeout = setTimeout(finishClosingMobileBasket, 150);
+}
+
+
+function finishClosingMobileBasket() {
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    clearTimeout(mobileBasketTimeout);
+
     if (mobileBasket.open) {
         mobileBasket.close();
     }
+
+    mobileBasket.classList.remove("closing");
 }
 
 
@@ -292,11 +468,21 @@ function placeOrder() {
         return;
     }
 
-    closeMobileBasket();
-    hideBasket();
-    openOrderConfirmation();
+    const mobileBasket = document.getElementById("mobileBasket");
 
-    setTimeout(clearBasket, 150);
+    if (mobileBasket.open) {
+        closeMobileBasket();
+        setTimeout(completeOrder, 150);
+    } else {
+        completeOrder();
+    }
+}
+
+
+function completeOrder() {
+    hideBasket();
+    clearBasket();
+    openOrderConfirmation();
 }
 
 
@@ -311,6 +497,7 @@ function initOrderConfirmation() {
 
 function handleConfirmationCancel(event) {
     event.preventDefault();
+
     closeOrderConfirmation();
 }
 
