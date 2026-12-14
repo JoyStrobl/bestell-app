@@ -1,5 +1,4 @@
 let confirmationTimeout;
-let mobileBasketTimeout;
 let basketOrder = [];
 
 
@@ -372,9 +371,7 @@ function updateBasketCount() {
 
 function checkScreenWidth() {
     if (window.innerWidth > 1100) {
-        finishClosingMobileBasket();
-    } else {
-        updateMobileBasketPosition();
+        closeMobileBasket();
     }
 }
 
@@ -382,7 +379,6 @@ function checkScreenWidth() {
 /* Mobile basket */
 
 function initMobileBasket() {
-    window.addEventListener("scroll", updateMobileBasketPosition);
     document.addEventListener("keydown", handleMobileBasketKeydown);
 }
 
@@ -395,13 +391,7 @@ function handleMobileBasketKeydown(event) {
 
 
 function toggleMobileBasket() {
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    if (mobileBasket.open) {
-        closeMobileBasket();
-    } else {
-        openMobileBasket();
-    }
+    document.getElementById("mobileBasket").classList.toggle("d-none");
 }
 
 
@@ -416,68 +406,8 @@ function renderMobileBasket() {
 }
 
 
-function openMobileBasket() {
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    if (mobileBasket.open) {
-        return;
-    }
-
-    clearTimeout(mobileBasketTimeout);
-    mobileBasket.classList.remove("closing");
-
-    renderMobileBasket();
-    updateMobileBasketPosition();
-    mobileBasket.show();
-}
-
-
 function closeMobileBasket() {
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    if (!mobileBasket.open || mobileBasket.classList.contains("closing")) {
-        return;
-    }
-
-    mobileBasket.classList.add("closing");
-
-    mobileBasketTimeout = setTimeout(finishClosingMobileBasket, 150);
-}
-
-
-function finishClosingMobileBasket() {
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    clearTimeout(mobileBasketTimeout);
-
-    if (mobileBasket.open) {
-        mobileBasket.close();
-    }
-
-    mobileBasket.classList.remove("closing");
-}
-
-
-/* Mobile basket position */
-
-function updateMobileBasketPosition() {
-    const mobileBasket = document.getElementById("mobileBasket");
-    const bottomOffset = getMobileBasketBottomOffset();
-
-    mobileBasket.style.setProperty(
-        "--basket-bottom-offset", bottomOffset + "px"
-    );
-}
-
-
-function getMobileBasketBottomOffset() {
-    const navigation = document.getElementById("mobileNavigation");
-    const footer = document.querySelector(".footer");
-    const navigationTop = navigation.getBoundingClientRect().top;
-    const footerTop = footer.getBoundingClientRect().top;
-    const availableBottom = Math.min(navigationTop, footerTop);
-
-    return Math.max(0, window.innerHeight - availableBottom);
+    document.getElementById("mobileBasket").classList.add("d-none");
 }
 
 
@@ -504,23 +434,7 @@ function placeOrder() {
         return;
     }
 
-    const mobileBasket = document.getElementById("mobileBasket");
-
-    if (mobileBasket.open) {
-        closeMobileBasket();
-        setTimeout(completeOrder, 150);
-    } else {
-        completeOrder();
-    }
-}
-
-
-function completeOrder() {
-    if (getBasketAmount() === 0) {
-        return;
-    }
-
-    finishClosingMobileBasket();
+    closeMobileBasket();
     hideBasket();
     clearBasket();
     openOrderConfirmation();
@@ -547,7 +461,6 @@ function openOrderConfirmation() {
     const dialog = document.getElementById("orderConfirmation");
 
     clearTimeout(confirmationTimeout);
-    dialog.classList.remove("closing");
     dialog.innerHTML = getOrderConfirmationTemplate();
     dialog.showModal();
 
@@ -557,22 +470,7 @@ function openOrderConfirmation() {
 
 function closeOrderConfirmation() {
     const dialog = document.getElementById("orderConfirmation");
-
     clearTimeout(confirmationTimeout);
-
-    if (!dialog.open || dialog.classList.contains("closing")) {
-        return;
-    }
-
-    dialog.classList.add("closing");
-    showBasket();
-    setTimeout(finishClosingConfirmation, 150);
-}
-
-
-function finishClosingConfirmation() {
-    const dialog = document.getElementById("orderConfirmation");
-
     dialog.close();
-    dialog.classList.remove("closing");
+    showBasket();
 }
