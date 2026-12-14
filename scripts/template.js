@@ -19,7 +19,7 @@ function getCategoryTitle(category) {
     }
 
     if (category.id === "pizza") {
-        return 'Pizza <span style="font-weight: 400;">(30cm)</span>';
+        return 'Pizza&nbsp;<span style="font-weight: 400;">(30cm)</span>';
     }
 
     return category.name;
@@ -139,7 +139,7 @@ function getQuantityTemplate(dish) {
 
 
 function getRemoveButtonTemplate(dish) {
-    if (dish.amount === 1 && dish.showDelete) {
+    if (dish.amount === 1) {
         return getDeleteButtonTemplate(dish);
     }
 

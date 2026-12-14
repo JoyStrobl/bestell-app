@@ -1,4 +1,5 @@
 let confirmationTimeout;
+let basketOrder = [];
 
 
 /* Initialization */
@@ -34,15 +35,38 @@ function renderDishes() {
 }
 
 
-/* Basket */
+/* Basket rendering */
 
 function renderBasket() {
     const basket = document.getElementById("basket");
+    const scrollPosition = getBasketScrollPosition(basket);
+
     basket.innerHTML = getBasketTemplate();
 
+    restoreBasketScrollPosition(basket, scrollPosition);
     renderMobileBasket();
     updateBasketCount();
     updateAddButtons();
+}
+
+
+function getBasketScrollPosition(container) {
+    const basketItems = container.querySelector(".basket-items");
+
+    if (basketItems) {
+        return basketItems.scrollTop;
+    }
+
+    return 0;
+}
+
+
+function restoreBasketScrollPosition(container, scrollPosition) {
+    const basketItems = container.querySelector(".basket-items");
+
+    if (basketItems) {
+        basketItems.scrollTop = scrollPosition;
+    }
 }
 
 
@@ -60,9 +84,11 @@ function updateAddButtons() {
 function getBasketItems() {
     let content = "";
 
-    for (let i = 0; i < myDishes.length; i++) {
-        if (myDishes[i].amount > 0) {
-            content += getBasketItemTemplate(myDishes[i]);
+    for (let i = 0; i < basketOrder.length; i++) {
+        const dish = getDishById(basketOrder[i]);
+
+        if (dish.amount > 0) {
+            content += getBasketItemTemplate(dish);
         }
     }
 
@@ -70,11 +96,31 @@ function getBasketItems() {
 }
 
 
+/* Basket order */
+
+function addDishToBasketOrder(dishId) {
+    if (!basketOrder.includes(dishId)) {
+        basketOrder.push(dishId);
+    }
+}
+
+
+function removeDishFromBasketOrder(dishId) {
+    const index = basketOrder.indexOf(dishId);
+
+    if (index !== -1) {
+        basketOrder.splice(index, 1);
+    }
+}
+
+
+/* Basket quantity */
+
 function addToBasket(dishId) {
     const dish = getDishById(dishId);
 
+    addDishToBasketOrder(dishId);
     dish.amount++;
-    dish.showDelete = false;
 
     renderBasket();
 }
@@ -85,9 +131,6 @@ function removeFromBasket(dishId) {
 
     if (dish.amount > 1) {
         dish.amount--;
-        dish.showDelete = false;
-    } else if (dish.amount === 1) {
-        dish.showDelete = true;
     }
 
     renderBasket();
@@ -98,8 +141,8 @@ function deleteFromBasket(dishId) {
     const dish = getDishById(dishId);
 
     dish.amount = 0;
-    dish.showDelete = false;
 
+    removeDishFromBasketOrder(dishId);
     renderBasket();
 }
 
@@ -154,8 +197,9 @@ function getBasketAmount() {
 function clearBasket() {
     for (let i = 0; i < myDishes.length; i++) {
         myDishes[i].amount = 0;
-        myDishes[i].showDelete = false;
     }
+
+    basketOrder = [];
 
     renderBasket();
 }
@@ -197,8 +241,11 @@ function checkScreenWidth() {
 
 function renderMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
+    const scrollPosition = getBasketScrollPosition(mobileBasket);
 
     mobileBasket.innerHTML = getMobileBasketTemplate();
+
+    restoreBasketScrollPosition(mobileBasket, scrollPosition);
 }
 
 
@@ -301,6 +348,3 @@ function finishClosingConfirmation() {
     dialog.close();
     dialog.classList.remove("closing");
 }
-
-
-init();
