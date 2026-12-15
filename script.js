@@ -355,7 +355,7 @@ function clearBasket() {
 function initMobileNavigation() {
     const basketButton = document.getElementById("mobileBasketButton");
 
-    basketButton.addEventListener("click", toggleMobileBasket);
+    basketButton.addEventListener("click", openMobileBasket);
     window.addEventListener("resize", checkScreenWidth);
 }
 
@@ -379,35 +379,19 @@ function checkScreenWidth() {
 /* Mobile basket */
 
 function initMobileBasket() {
-    document.addEventListener("keydown", handleMobileBasketKeydown);
-    window.addEventListener("scroll", resizeMobileBasket);
-    window.addEventListener("resize", resizeMobileBasket);
-}
-
-
-function handleMobileBasketKeydown(event) {
-    if (event.key === "Escape") {
-        closeMobileBasket();
-    }
-}
-
-
-function toggleMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
 
-    mobileBasket.classList.toggle("d-none");
-    resizeMobileBasket();
+    mobileBasket.addEventListener("cancel", handleMobileBasketCancel);
 }
 
-function resizeMobileBasket() {
-    const basket = document.getElementById("mobileBasket");
-    const footer = document.querySelector(".footer");
-    const footerTop = footer.getBoundingClientRect().top;
-    const availableHeight = Math.min(window.innerHeight - 78, footerTop);
 
-    basket.style.bottom = window.innerHeight - availableHeight + 16 + "px";
-    basket.style.maxHeight = Math.max(0, availableHeight - 32) + "px";
+function handleMobileBasketCancel(event) {
+    event.preventDefault();
+
+    closeMobileBasket();
 }
+
+
 function renderMobileBasket() {
     const mobileBasket = document.getElementById("mobileBasket");
     const scrollPosition = getBasketScrollPosition(mobileBasket);
@@ -419,8 +403,22 @@ function renderMobileBasket() {
 }
 
 
+function openMobileBasket() {
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    renderMobileBasket();
+    mobileBasket.showModal();
+    document.body.classList.add("no-scroll");
+}
+
+
 function closeMobileBasket() {
-    document.getElementById("mobileBasket").classList.add("d-none");
+    const mobileBasket = document.getElementById("mobileBasket");
+
+    if (mobileBasket.open) {
+        mobileBasket.close();
+        document.body.classList.remove("no-scroll");
+    }
 }
 
 
@@ -476,6 +474,7 @@ function openOrderConfirmation() {
     clearTimeout(confirmationTimeout);
     dialog.innerHTML = getOrderConfirmationTemplate();
     dialog.showModal();
+    document.body.classList.add("no-scroll");
 
     confirmationTimeout = setTimeout(closeOrderConfirmation, 5000);
 }
@@ -483,7 +482,9 @@ function openOrderConfirmation() {
 
 function closeOrderConfirmation() {
     const dialog = document.getElementById("orderConfirmation");
+
     clearTimeout(confirmationTimeout);
     dialog.close();
+    document.body.classList.remove("no-scroll");
     showBasket();
 }
